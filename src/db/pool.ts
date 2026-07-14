@@ -13,7 +13,7 @@ export function createPool(connectionString: string): pg.Pool {
 }
 
 export async function runMigrations(pool: pg.Pool): Promise<void> {
-  const sqlPath = join(__dirname, '..', 'sql', 'V1__identity_rbac.sql');
+  const sqlPath = join(__dirname, '..', '..', 'sql', 'V1__identity_rbac.sql');
   const sql = readFileSync(sqlPath, 'utf8');
   await pool.query(sql);
 }
